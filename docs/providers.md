@@ -224,6 +224,10 @@ Nanobot sends the model ID unchanged, including its provider prefix. Use Eden AI
 
 Select **aimlapi.com** in **Settings → Models**, add your API key, and choose a chat model from its catalog. For manual configuration, use `providers.aimlapiGateway.apiKey`, set the preset's `provider` to `aimlapi_gateway`, and use the full catalog model ID, such as `openai/gpt-5` or `aimlapi/dynamic-router`. The default endpoint is `https://api.aimlapi.com/v1`; you may override `apiBase` with a compatible endpoint. An existing custom provider named `aimlapi` remains separate.
 
+### Sidehop
+
+Select **Sidehop** in **Settings → Models**, add your API key from [sidehop.com/dashboard/keys](https://sidehop.com/dashboard/keys/), and choose a chat model from its catalog. For manual configuration, use `providers.sidehop.apiKey` (for example `"${SIDEHOP_API_KEY}"`), set the preset's `provider` to `sidehop`, and use the bare catalog model ID, such as `glm-5.3`, `deepseek-v4.1-flash` or the uncensored `deepseek-v4.1-flash-uncensored`. The default endpoint is `https://api.sidehop.com/v1`. The WebUI catalog leaves out models that Sidehop's `/models` lists without tool calling, and its decisions model, which is not served on chat completions.
+
 ### OpenCode Zen and Go
 
 OpenCode Zen and OpenCode Go are OpenCode-managed gateways for coding-agent models. They share `OPENCODE_API_KEY`, but use separate provider config keys and default base URLs in nanobot.

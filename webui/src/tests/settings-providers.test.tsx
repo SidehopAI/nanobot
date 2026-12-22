@@ -71,6 +71,18 @@ function resetProvidersView() {
 describe("Settings providers", () => {
   installSettingsViewTestHooks();
 
+  it("offers Sidehop in the provider picker", async () => {
+    const user = userEvent.setup();
+    const payload = settingsPayload();
+    payload.providers = [{ name: "sidehop", label: "Sidehop", configured: false }];
+    renderProviderManager({ initialSection: "models", initialSettings: payload });
+    await user.click(screen.getByRole("button", { name: "Add provider" }));
+    await user.type(screen.getByRole("combobox", { name: "Search providers" }), "Sidehop");
+    await user.click(screen.getByRole("option", { name: "Sidehop" }));
+    expect(screen.getByRole("dialog", { name: "Sidehop" })).toBeVisible();
+    expect(screen.getByPlaceholderText("Enter API key")).toBeInTheDocument();
+  });
+
   it("returns to the same scroll position, search and keyboard selection after looking at a provider", async () => {
     const payload = settingsPayload();
     payload.providers = Array.from({ length: 48 }, (_, i) => ({

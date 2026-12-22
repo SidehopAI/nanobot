@@ -642,6 +642,14 @@ def _extract_model_rows(
             model_type = cast(dict[str, object], raw_row).get("type")
             if model_type is not None and model_type not in allowed_types:
                 continue
+        if spec is not None and spec.name == "sidehop" and isinstance(raw_row, dict):
+            # Sidehop lists its decisions model and models without tool calling; agents need neither.
+            row_mapping = cast(dict[str, object], raw_row)
+            capabilities = row_mapping.get("capabilities")
+            if row_mapping.get("endpoint", "/v1/chat/completions") != "/v1/chat/completions":
+                continue
+            if isinstance(capabilities, dict) and capabilities.get("tool_calls") is False:
+                continue
         row = _model_row_payload(cast(object, raw_row), spec=spec)
         if row is None or row["id"] in seen:
             continue

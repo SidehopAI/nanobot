@@ -296,6 +296,16 @@ PROVIDERS: tuple[ProviderSpec, ...] = (
         strip_model_prefixes=("aimlapi_gateway",),
         model_catalog_types=("openai/chat-completions",),
     ),
+    # Sidehop's catalog IDs are bare (glm-5.3); /models also lists its decisions model.
+    _openai_gateway(
+        name="sidehop",
+        keywords=("sidehop",),
+        env_key="SIDEHOP_API_KEY",
+        request_apis=("chat_completions",),
+        display_name="Sidehop",
+        default_api_base="https://api.sidehop.com/v1",
+        strip_model_prefixes=("sidehop",),
+    ),
     _OPENCODE_ZEN,
     replace(
         _OPENCODE_ZEN,
